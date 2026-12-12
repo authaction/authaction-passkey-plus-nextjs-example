@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { getAccessToken } from "../../../../utils/utils";
+import { getAccessToken } from "../../../../../utils/utils";
 
 const {
   AUTHACTION_TENANT_DOMAIN: TENANT_DOMAIN = "",
@@ -7,7 +7,6 @@ const {
   AUTHACTION_PASSKEY_CLIENT_SECRET: CLIENT_SECRET = "",
   AUTHACTION_APP_ID: APP_ID = "",
 } = process.env;
-
 
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -24,7 +23,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const token = await getAccessToken();
     let apiRes;
       apiRes = await fetch(
-        `https://${TENANT_DOMAIN}/api/v1/passkey-plus/${APP_ID}/transaction/authenticate`,
+        `https://${TENANT_DOMAIN}/api/v1/passkey-plus/${APP_ID}/transaction/register`,
         {
           method: "POST",
           headers: {
@@ -34,7 +33,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           body: JSON.stringify({ externalId, displayName }),
         }
       );
-
     if (!apiRes.ok) {
       const err = await apiRes.text();
       return res.status(apiRes.status).json({ error: err });
